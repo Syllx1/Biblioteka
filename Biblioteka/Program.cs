@@ -1,4 +1,4 @@
-using Biblioteka.Data;
+﻿using Biblioteka.Data;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -10,6 +10,26 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 builder.Services.AddControllersWithViews();
 
 var app = builder.Build();
+
+using (var scope = app.Services.CreateScope())
+{
+    var context = scope.ServiceProvider
+        .GetRequiredService<ApplicationDbContext>();
+
+    if (!context.Books.Any())
+    {
+        context.Books.Add(new Biblioteka.Models.Book
+        {
+            Title = "Под игото",
+            Author = "Иван Вазов",
+            Publisher = "Български писател",
+            Year = 1894,
+            IsAvailable = true
+        });
+
+        context.SaveChanges();
+    }
+}
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
