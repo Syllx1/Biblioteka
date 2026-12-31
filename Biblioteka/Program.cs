@@ -1,4 +1,10 @@
+using Biblioteka.Data;
+using Microsoft.EntityFrameworkCore;
+
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddDbContext<ApplicationDbContext>(options =>
+    options.UseSqlite("Data Source=Biblioteka.db"));
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
