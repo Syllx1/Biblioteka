@@ -20,5 +20,7 @@ namespace Biblioteka.Models
         public bool IsAvailable { get; set; }
 
         public int? ReaderID { get; set; }
+
+        public Reader? Reader { get; set; }
     }
 }

@@ -1,4 +1,4 @@
-html {
+﻿html {
   font-size: 14px;
 }
 
@@ -28,4 +28,128 @@ body {
 
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
+}
+
+/* Основни цветове */
+:root {
+    --library-navy: #183153;
+    --library-navy-hover: #10243d;
+    --library-light: #f5f7fa;
+    --library-border: #dce2e9;
+}
+
+/* Фон на страницата */
+body {
+    background-color: var(--library-light);
+}
+
+/* Основно заглавие */
+h1 {
+    color: var(--library-navy);
+    font-weight: 700;
+}
+
+/* Заглавия на секции */
+h3, h4 {
+    color: var(--library-navy);
+    font-weight: 600;
+}
+
+/* Основен бутон */
+.btn-primary {
+    background-color: var(--library-navy);
+    border-color: var(--library-navy);
+}
+
+    .btn-primary:hover {
+        background-color: var(--library-navy-hover);
+        border-color: var(--library-navy-hover);
+    }
+
+/* Каталог с книги */
+.book-details {
+    background-color: #ffffff;
+    border: 1px solid var(--library-border);
+    border-radius: 8px;
+    margin-bottom: 8px;
+    transition: box-shadow 0.2s ease;
+}
+
+    .book-details:hover {
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+    }
+
+    /* Заглавие на книгата */
+    .book-details summary {
+        padding: 5px;
+        color: var(--library-navy);
+    }
+
+/* Форми */
+.card {
+    border: 1px solid var(--library-border);
+    border-radius: 10px;
+}
+
+/* Полета за въвеждане */
+.form-control,
+.form-select {
+    border-color: var(--library-border);
+}
+
+    .form-control:focus,
+    .form-select:focus {
+        border-color: var(--library-navy);
+        box-shadow: 0 0 0 0.2rem rgba(24, 49, 83, 0.15);
+    }
+
+/* Подредба на заглавието и статуса */
+.book-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.book-title {
+    color: #183153;
+    font-size: 17px;
+}
+
+.book-author {
+    color: #667085;
+    margin-left: 5px;
+}
+
+/* Етикети за статуса */
+.book-status {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+    .book-status.available {
+        background-color: #e1f5e8;
+        color: #18743a;
+    }
+
+    .book-status.borrowed {
+        background-color: #fde8e8;
+        color: #b42318;
+    }
+
+/* По-добро оформление на разгънатата книга */
+.book-details[open] {
+    border-color: #183153;
+}
+
+    .book-details[open] summary {
+        margin-bottom: 12px;
+    }
+
+.book-details > div {
+    padding: 5px;
 }
